@@ -3,7 +3,7 @@ name = "sleep-diary"
 version = "0.2.0"
 description = "Sleep diary: log your night sleep and check them compared to a goal."
 readme = "README.md"
-license = "MIT" 
+license = "MIT"
 authors = [
     { name = "kanoka sakurai", email = "kanokanosakusaku@gmail.com" }
 ]
@@ -27,6 +27,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "pre-commit>=4.6.2",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
