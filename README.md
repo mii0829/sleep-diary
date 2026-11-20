@@ -5,7 +5,7 @@ log your night sleep and check with a report. In the report, you can see average
 - Python 3.10 or newer
 - [uv](https://docs.astral.sh/uv/) (build tool and package manager)
 
-## Getting started 
+## Getting started
 ```bash
 git clone git@github.com:mii0829/sleep-diary.git
 cd sleep-diary
@@ -19,15 +19,15 @@ uv run sleep-diary add 7.5
 uv run sleep-diary report --goal 8
 ```
 
-### Example output 
+### Example output
 ```text
-                                      
- Usage: sleep-diary [OPTIONS] COMMAND  
- [ARGS]...                             
-                                       
- Log your sleep and see how you are    
- doing.                                
-                                       
+
+ Usage: sleep-diary [OPTIONS] COMMAND
+ [ARGS]...
+
+ Log your sleep and see how you are
+ doing.
+
 ╭─ Options ───────────────────────────╮
 │ --install…        <bool>  Install   │
 │                           completi… │
@@ -66,7 +66,7 @@ Shortest:    6.0 h
 Longest:     7.5 h
 Below goal:  3 night(s)
 ```
-Records are stored in 'sleep.csv' in the current folder 
+Records are stored in 'sleep.csv' in the current folder
 
 ## Development
 | Task | Command
@@ -79,10 +79,10 @@ Records are stored in 'sleep.csv' in the current folder
 | Bump the version | `uv version --bump minor` |
 | Build the wheel and sdist | ` uv build ` |
 
-## Static Code analysis 
-I used Ruff 
-this is used as linter and formatter. 
-installed with the dev dependencies (`uv sync `). the rules are configured in '[tool.ruff]` in `pyproject.toml`. 
+## Static Code analysis
+I used Ruff
+this is used as linter and formatter.
+installed with the dev dependencies (`uv sync `). the rules are configured in '[tool.ruff]` in `pyproject.toml`.
 
 ```
 uv run ruff check .
