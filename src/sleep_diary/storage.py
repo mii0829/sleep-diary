@@ -52,7 +52,7 @@ def load_records(path: Path) -> list:
     with path.open(newline="") as f:
         reader = csv.DictReader(f)
         if reader.fieldnames != FIELDS:
-            raise DataFileError(f"{path} has columns {reader.filenames}")
+            raise DataFileError(f"{path} has columns {reader.fieldnames}")
         for line, row in enumerate(reader, start=2):
             try:
                 hours = validate_hours(float(row["hours"]))
