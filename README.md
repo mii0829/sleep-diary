@@ -79,6 +79,16 @@ Records are stored in 'sleep.csv' in the current folder
 | Bump the version | `uv version --bump minor` |
 | Build the wheel and sdist | ` uv build ` |
 
+## pre commit hooks
+the static analysis automatically run before each commit with pre-commit .
+the hooks are configured `.pre-commit-config.yaml`.
+
+```bash
+uv sync
+uv run pre-commit install
+uv run pre-commit run --all-files
+```
+
 ## Static Code analysis
 I used Ruff
 this is used as linter and formatter.
