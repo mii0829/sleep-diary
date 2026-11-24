@@ -19,6 +19,20 @@ uv run sleep-diary add 7.5
 uv run sleep-diary report --goal 8
 ```
 
+### Logging
+``` bash
+uv run sleep-diary --log-level DEBUG add 7.5
+```
+
+| level | when
+| --- | --- |
+| DEBUG | details for developers |
+| INFO| normal events |
+| WARNING | unusual value, invalid line skipped in the CSV |
+| ERROR | a record is rejected |
+| CRITICAL | the data file has wrong colums: no record can be read |
+
+
 ### Example output
 ```text
 
