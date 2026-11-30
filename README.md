@@ -103,6 +103,15 @@ uv run pre-commit install
 uv run pre-commit run --all-files
 ```
 
+## reference documentation
+the code is documented with docstrings in reStructuerdText style.
+
+```bash
+uv sync
+uv run sphinx-build -b html docs docs/_build_html
+open docs/_build/html/index.html
+```
+
 ## Static Code analysis
 I used Ruff
 this is used as linter and formatter.
