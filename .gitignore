@@ -10,3 +10,5 @@ wheels/
 .venv
 
 sleep.csv
+
+docs/_build/
