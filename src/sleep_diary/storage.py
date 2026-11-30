@@ -12,18 +12,30 @@ MAX_HOURS = 24.0
 
 
 class DataFileError(Exception):
-    """raised when the data file cannot be used at all"""
+    """Raised when the data file cannot be used at all"""
 
 
 def validate_hours(hours: float) -> float:
-    """return hours if it is a possible night of sleep, else return error message"""
+    """check that a number of hours is a possible night of sleep
+
+    :param hours: hours of sleep for one night
+    :returns: the same ``hours``, so the call can be used in an expression.
+    :raises ValueError: if ``hours`` is not between 0 and :data:`MAX_HOURS`
+    """
     if not 0 <= hours <= MAX_HOURS:
         raise ValueError(f"hours must be between 0 and {MAX_HOURS}, got {hours}")
     return hours
 
 
 def add_record(path: Path, hours: float, day: date | None = None) -> None:
-    """Append one night of sleep to the CSV file (created if missing)."""
+    """Append one night of sleep to the CSV file (created if missing).
+
+    :param path: file path record is added
+    :param hours: hours of sleep for one night
+    :param day: the day when you want record
+        (if you not set the value, the daye of today is set automatically)
+    :raises ValueError: if ``hours`` is not between 0 and 24
+    """
     validate_hours(hours)
     if hours < 3 or hours > 14:
         logger.warning("unusual value %s h of sleep", hours)
@@ -43,7 +55,14 @@ def add_record(path: Path, hours: float, day: date | None = None) -> None:
 
 
 def load_records(path: Path) -> list:
-    """Return all records as a list of (date, hours) pairs."""
+    """Return all records as a list of (date, hours) pairs.
+
+    lines whose hours are not a number between 0 and 24 are skipped with a warning.
+
+    :param path: file path which you want to read records
+    :returns: a list of ``date, hours`` pairs
+    :raises DataFileError: if the columns are not correct (``data,hours``)
+    """
     if not path.exists():
         logger.info("no data file at %s yet", path)
         return []
