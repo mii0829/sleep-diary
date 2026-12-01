@@ -82,7 +82,7 @@ uv run pre-commit install
 uv run pre-commit run --all-files
 ```
 
-###◊ Reference documentation
+### Reference documentation
 the code is documented with docstrings in reStructueredText style.
 the API reference is generated from them with [Sphinx](https://www.sphinx-doc.org/):
 
